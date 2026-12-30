@@ -1,0 +1,388 @@
+.rack-scroll-section {
+  position: relative;
+  height: 100svh;
+  background: var(--paper-deep);
+}
+
+.rack-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 570px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paper-deep);
+  color: var(--ink);
+}
+
+.rack-topline,
+.rack-bottomline {
+  position: relative;
+  z-index: 1;
+  min-height: 47px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 clamp(20px, 5vw, 76px);
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+
+.rack-topline b,
+.rack-bottomline b,
+.rack-topline i {
+  color: var(--accent);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.rack-viewport {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.rack-track {
+  width: max-content;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  will-change: transform;
+}
+
+.rack-look {
+  width: clamp(590px, 75vw, 1060px);
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 0.38fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 58px);
+  padding: 35px clamp(22px, 5vw, 78px);
+}
+
+.rack-photo {
+  position: relative;
+  height: min(67vh, 590px);
+  overflow: hidden;
+  background: #d7d0c4;
+}
+
+.rack-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.rack-hanger {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 24px;
+  fill: none;
+  stroke: var(--paper-light);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.rack-photo-number {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  padding: 8px 10px;
+  background: var(--paper-light);
+  color: var(--ink);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.rack-add {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 12px;
+  min-width: 140px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 12px;
+  border: 0;
+  background: var(--paper-light);
+  color: var(--ink);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.rack-add span {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.rack-add.is-added {
+  color: var(--olive);
+}
+
+.rack-caption {
+  align-self: center;
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+
+.rack-caption > div > span,
+.rack-caption > a {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.rack-caption h2 {
+  margin: 12px 0 7px;
+  font-family: var(--font-serif);
+  font-size: clamp(27px, 3.4vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1.07;
+}
+
+.rack-caption p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.rack-caption > a {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--line-dark);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rack-caption > a span {
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.rack-bottomline {
+  min-height: 45px;
+  border-top: 1px solid rgba(36, 35, 31, 0.16);
+}
+
+.rack-progress {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: rgba(36, 35, 31, 0.12);
+  transform-origin: left;
+}
+
+.rack-progress span {
+  height: 100%;
+  display: block;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.rack-current-look {
+  position: absolute;
+  z-index: 2;
+  right: clamp(20px, 5vw, 76px);
+  bottom: 65px;
+  padding: 8px 10px;
+  background: var(--paper-light);
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rack-add:hover {
+    background: var(--ink);
+    color: var(--paper-light);
+  }
+}
+
+@media (max-width: 680px) {
+  .rack-scroll-section {
+    height: calc(100svh + 92vw * 3);
+  }
+
+  .rack-sticky {
+    min-height: 540px;
+  }
+
+  .rack-topline,
+  .rack-bottomline {
+    min-height: 42px;
+    padding-right: 15px;
+    padding-left: 15px;
+    font-size: 7px;
+    letter-spacing: 0.09em;
+  }
+
+  .rack-look {
+    width: 92vw;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: center;
+    gap: 13px;
+    padding: 18px 4vw 22px;
+  }
+
+  .rack-photo {
+    height: min(62vh, 550px);
+    min-height: 300px;
+  }
+
+  .rack-caption {
+    width: 100%;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 10px;
+  }
+
+  .rack-caption > a {
+    min-height: 32px;
+    align-self: end;
+    gap: 8px;
+    font-size: 7px;
+  }
+
+  .rack-caption h2 {
+    margin: 6px 0 3px;
+    font-size: 24px;
+  }
+
+  .rack-caption p {
+    font-size: 9px;
+  }
+
+  .rack-caption > div > span {
+    font-size: 7px;
+  }
+
+  .rack-current-look {
+    right: 15px;
+    bottom: 53px;
+  }
+}
+
+.rack-is-static {
+  height: auto;
+}
+
+.rack-is-static .rack-sticky {
+  position: relative;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.rack-is-static .rack-viewport {
+  overflow: visible;
+}
+
+.rack-is-static .rack-track {
+  width: 100%;
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.rack-is-static .rack-look {
+  width: auto;
+  height: auto;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  padding: 28px clamp(16px, 3vw, 42px);
+}
+
+.rack-is-static .rack-photo {
+  height: auto;
+  aspect-ratio: 0.88;
+}
+
+.rack-is-static .rack-caption {
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.rack-is-static .rack-caption h2 {
+  font-size: clamp(24px, 3vw, 38px);
+}
+
+.rack-is-static .rack-current-look,
+.rack-is-static .rack-progress {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .rack-is-static .rack-track {
+    grid-template-columns: 1fr;
+  }
+
+  .rack-is-static .rack-look {
+    grid-template-columns: minmax(0, 1fr) minmax(125px, 0.65fr);
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .rack-is-static .rack-photo {
+    aspect-ratio: 0.8;
+  }
+
+  .rack-is-static .rack-caption {
+    grid-template-columns: 1fr;
+  }
+
+  .rack-is-static .rack-caption h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .rack-is-static .rack-look {
+    grid-template-columns: 1fr;
+  }
+
+  .rack-is-static .rack-photo {
+    aspect-ratio: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rack-track {
+    will-change: auto;
+  }
+}
